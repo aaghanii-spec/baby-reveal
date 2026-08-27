@@ -1,0 +1,42 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الملف السري للعائلة 🎀</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;background:#120b18;color:#fff;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,#6d2455 0,transparent 30%),radial-gradient(circle at 80% 80%,#342060 0,transparent 35%);z-index:-1}
+.wrap{max-width:540px;margin:auto;padding:20px 16px 50px;text-align:center}.screen{display:none;animation:in .5s ease}.screen.active{display:block}
+.glass{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);border-radius:30px;padding:24px;margin:16px 0;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.stamp{display:inline-block;border:2px solid #ff8dc0;border-radius:50%;padding:12px 18px;color:#ffacd2;transform:rotate(-6deg);font-weight:bold;letter-spacing:1px}
+.icon{font-size:70px;filter:drop-shadow(0 0 18px #ff5fa5)}h1{font-size:30px;margin:14px 0}p{font-size:18px;line-height:1.85}.sub{opacity:.78}
+button{width:100%;padding:17px;margin:7px 0;border:0;border-radius:18px;font-size:17px;font-weight:bold;cursor:pointer;transition:.2s}
+button:active{transform:scale(.97)}.pink{background:linear-gradient(135deg,#ff5da8,#b85cff);color:white;box-shadow:0 10px 30px rgba(255,80,170,.3)}.choice{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)}.choice:hover{background:rgba(255,255,255,.2)}
+.notice{color:#ffb6d7;font-size:14px}.big{font-size:44px}.meter{height:14px;background:#ffffff1f;border-radius:20px;overflow:hidden;margin:15px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#ff5da8,#ffd1e5);transition:.25s}
+#game{height:320px;position:relative;overflow:hidden;border-radius:25px;background:linear-gradient(180deg,#ffffff10,#ffffff04);border:1px dashed #ff8fc0}.tap{position:absolute;font-size:38px;cursor:pointer;animation:wob .7s infinite alternate}
+.result{font-size:48px;margin:8px 0;color:#ffd0e4;text-shadow:0 0 30px #ff5da8}.crown{font-size:90px;animation:bounce .8s infinite alternate}.code{font-family:monospace;direction:ltr;font-size:18px;letter-spacing:2px}.hidden{display:none}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}@keyframes in{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}@keyframes wob{to{transform:rotate(12deg) translateY(-7px)}}@keyframes bounce{to{transform:translateY(-14px) scale(1.05)}}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style></head><body>
+<div id="countdown" style="display:none;position:fixed;inset:0;z-index:99;background:rgba(10,5,15,.96);align-items:center;justify-content:center;flex-direction:column;text-align:center">
+<div style="font-size:22px;color:#ffc5df;margin-bottom:20px">استعدوا يا عيلة... السر رح ينكشف الآن! 🤫</div>
+<div id="countnum" style="font-size:130px;font-weight:bold;text-shadow:0 0 45px #ff5da8">3</div>
+<div style="font-size:18px;opacity:.75">🥁 🥁 🥁</div>
+</div><div id="fx"></div><main class="wrap">
+<section id="a" class="screen active"><div class="icon">🚨</div><div class="stamp">سري للغاية</div><div class="glass"><h1>تنبيه عاجل للعائلة!</h1><p>تم رصد عضو جديد قادم إلى العائلة... 👶<br><span class="notice">والعيلة كلها مطلوبة للتحقيق فورًا 😂</span></p><p class="sub">عبدالغني ولانا عندهم سر كبير 🤫<br>ونحتاج عباقرة العائلة لحل القضية قبل ما ينكشف السر 😂</p></div><button class="pink" onclick="go('b')">قبول المهمة السرية 🕵️</button><p class="notice">⚠️ الدخول يعني أنك وافقت على احتمال الإحراج العائلي.</p></section>
+<section id="b" class="screen"><div class="icon">🔮</div><div class="glass"><h1>اختبار الخبير العائلي</h1><p>حسب خبرتك الطويلة في الحياة، شو توقعك؟ 😎</p><button class="choice" onclick="pick('💙 ولد؟ تم تسجيل رأيك في أرشيف الأخطاء المحتملة 😂')">💙 ولد</button><button class="choice" onclick="pick('🎀 بنت؟ أووووه... واضح في ناس عندها مصادر سرية 👀😂')">🎀 بنت</button><div id="pickmsg" class="hidden"><p id="picktext" class="notice"></p><button class="pink" onclick="go('c')">كمل التحقيق ➜</button></div></div></section>
+<section id="c" class="screen"><div class="icon">🧠</div><div class="glass"><h1>سؤال مصيري جدًا</h1><p>من المتوقع أن يستلم البيبي الجديد أي منصب؟</p><button class="choice" onclick="job()">👑 المدير العام للدلع</button><button class="choice" onclick="job()">🏠 صاحب السيطرة على البيت</button><button class="choice" onclick="job()">🍼 المسؤول عن منع النوم</button><div id="job" class="hidden"><p class="big">😂 إجابة صحيحة!</p><p>للأسف كل الخيارات صحيحة بنسبة 100٪.</p><button class="pink" onclick="start()">جاهز لفتح الملف 🔐</button></div></div></section>
+<section id="d" class="screen"><div class="icon">🎯</div><h1>اختبار سرعة البديهة</h1><p>اجمع 8 رموز قبل ما يهرب السر! 🤣</p><div class="meter"><div id="fill" class="fill"></div></div><p id="score">0 / 8</p><div id="game"></div></section>
+<section id="e" class="screen"><div class="icon">📁</div><div class="glass"><div class="stamp">تمت الموافقة</div><h1>وصلت إلى الملف الأخير</h1><p>تحذير: النتيجة قد تسبب صراخًا مفاجئًا في مجموعة الواتساب 😂</p><button class="pink" onclick="decode()">فتح النتيجة النهائية 🔓</button><p id="code" class="code"></p></div></section>
+<section id="f" class="screen"><div class="crown">👑</div><div class="stamp">تم فك السر</div><h1 class="result">إنها بنــــت! 🎀</h1><div class="glass"><p class="big">🌸 وصلت أميرة عبدالغني ولانا بالطريق 🌸</p><p>يرجى من جميع أفراد العائلة الاستعداد رسميًا لـ:</p><p>💗 الدلع<br>👑 السيطرة على القلوب<br>🍼 وقلة النوم الجماعية 😂</p><hr style="border-color:#ffffff22"><p class="notice">مبروك لعبدالغني ولانا وللعائلة كلها 🎉🎀</p></div><button class="pink" onclick="boom()">احتفال مرة ثانية 🎉</button><button class="choice" onclick="share()">أرسل النتيجة للعيلة 💬</button></section>
+</main><script>
+function go(x){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(x).classList.add('active');scrollTo(0,0)}
+function pick(t){picktext.textContent=t;pickmsg.classList.remove('hidden')}
+function job(){document.getElementById('job').classList.remove('hidden')}
+let n=0;
+function start(){go('d');n=0;game.innerHTML='';spawn()}
+function spawn(){if(n>=8){setTimeout(()=>go('e'),450);return}let x=document.createElement('div');x.className='tap';x.textContent=['🎀','💗','🌸','✨','👶'][Math.floor(Math.random()*5)];x.style.left=(Math.random()*82+5)+'%';x.style.top=(Math.random()*78+5)+'%';x.onclick=()=>{x.remove();n++;score.textContent=n+' / 8';fill.style.width=n/8*100+'%';setTimeout(spawn,140)};game.appendChild(x)}
+function decode(){let i=0;let t=setInterval(()=>{i+=5;code.textContent='[ '+('█'.repeat(i/5)+'░'.repeat(20-i/5))+' ] '+i+'%';if(i>=100){clearInterval(t);setTimeout(()=>countdown(),450)}},100)}
+function countdown(){
+ let ov=document.getElementById('countdown'),n=document.getElementById('countnum'),x=3;
+ ov.style.display='flex'; n.textContent=x;
+ let timer=setInterval(()=>{x--; if(x>0){n.textContent=x;}else{clearInterval(timer);n.textContent='🎀';setTimeout(()=>{ov.style.display='none';go('f');boom()},650)}},900)
+}
+function boom(){let fx=document.getElementById('fx');for(let i=0;i<70;i++){let e=document.createElement('span');e.textContent=['🎀','🌸','💗','✨','👑'][Math.floor(Math.random()*5)];e.style.position='absolute';e.style.left=Math.random()*100+'vw';e.style.top=(-Math.random()*30)+'vh';e.style.fontSize=(18+Math.random()*24)+'px';e.style.animation='fall '+(2+Math.random()*2)+'s linear forwards';fx.appendChild(e);setTimeout(()=>e.remove(),4500)}}
+function share(){location.href='https://wa.me/?text='+encodeURIComponent('🚨 تم فك الملف السري للعائلة! والنتيجة كانت... 🎀👶 إنها بنت! 👑💗')}
+</script></body></html>
